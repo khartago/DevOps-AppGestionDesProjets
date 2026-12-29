@@ -38,9 +38,7 @@
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     bat '''
-                        echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
-                        docker tag %DOCKER_IMAGE% %DOCKER_USER%/%DOCKER_IMAGE%:latest
-                        docker push %DOCKER_USER%/%DOCKER_IMAGE%:latest
+                        powershell -NoProfile -Command "$ErrorActionPreference='Stop'; $env:DOCKER_PASS | docker login -u $env:DOCKER_USER --password-stdin; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; docker tag $env:DOCKER_IMAGE ($env:DOCKER_USER + '/' + $env:DOCKER_IMAGE + ':latest'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; docker push ($env:DOCKER_USER + '/' + $env:DOCKER_IMAGE + ':latest'); exit $LASTEXITCODE"
                     '''
                 }
             }
